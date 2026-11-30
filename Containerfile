@@ -31,6 +31,96 @@ RUN set -eux && dnf -y install \
     sssd-kcm \
     zram-generator-defaults
 
+# fonts // Fonts packages for rendering text on the desktop
+RUN set -eux && dnf -y install \
+    default-fonts-cjk-mono \
+    default-fonts-cjk-sans \
+    default-fonts-cjk-serif \
+    default-fonts-core-emoji \
+    default-fonts-core-math \
+    default-fonts-core-mono \
+    default-fonts-core-sans \
+    default-fonts-core-serif \
+    default-fonts-other-mono \
+    default-fonts-other-sans \
+    default-fonts-other-serif \
+    rsms-inter-fonts \
+    jetbrains-mono-fonts \
+    lato-fonts \
+    texlive-librebaskerville \
+    google-noto-color-emoji-fonts \
+    uswds-public-sans-fonts
+
+# gnome-desktop // GNOME is a highly intuitive and user friendly desktop environment
+RUN set -eux && dnf -y install \
+    dconf \
+    ModemManager \
+    NetworkManager-adsl \
+    NetworkManager-libreswan-gnome \
+    NetworkManager-openconnect-gnome \
+    NetworkManager-openvpn-gnome \
+    NetworkManager-ppp \
+    NetworkManager-ssh-gnome \
+    NetworkManager-wwan \
+    PackageKit-command-not-found \
+    PackageKit-gtk3-module \
+    gdm \
+    glib-networking \
+    glycin-thumbnailer \
+    gnome-bluetooth \
+    gnome-control-center \
+    gnome-disk-utility \
+    gnome-epub-thumbnailer \
+    gnome-font-viewer \
+    gnome-initial-setup \
+    gnome-logs \
+    gnome-remote-desktop \
+    gnome-session-wayland-session \
+    gnome-settings-daemon \
+    gnome-shell \
+    gst-thumbnailers \
+    gvfs-afc \
+    gvfs-fuse \
+    gvfs-goa \
+    gvfs-gphoto2 \
+    gvfs-mtp \
+    gvfs-smb \
+    librsvg2 \
+    localsearch \
+    mesa-dri-drivers \
+    mesa-libEGL \
+    papers-nautilus \
+    snapshot \
+    sushi \
+    systemd-oomd-defaults \
+    tinysparql \
+    vte-profile \
+    xdg-desktop-portal \
+    xdg-desktop-portal-gnome \
+    xdg-user-dirs-gtk
+
+# guest-desktop-agents // Agents used when running as a virtualized desktop
+RUN set -eux && dnf -y install \
+    hyperv-daemons \
+    open-vm-tools-desktop \
+    qemu-guest-agent \
+    spice-vdagent \
+    spice-webdavd \
+    virtualbox-guest-additions
+
+# hardware-support // This group is a collection of tools for various hardware specific utilities
+RUN set -eux && dnf -y install \
+    alsa-sof-firmware \
+    b43-fwcutter \
+    b43-openfwwf \
+    intel-lpmd \
+    intel-vsc-firmware \
+    iwlegacy-firmware \
+    iwlwifi-dvm-firmware \
+    iwlwifi-mvm-firmware \
+    libertas-firmware \
+    usb_modeswitch
+
 ## image modifications
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
