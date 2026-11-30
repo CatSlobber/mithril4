@@ -2,10 +2,10 @@
 
 set -ouex pipefail
 
-# Copy the contents of system_files/ of the git repo to /
+## copy the contents of system_files/ of the git repo to /
 cp -avf "/ctx/system_files"/. /
 
-# Additional packages from Fedora repos
+## additional packages from fedora repos
 dnf install -y \
     rsms-inter-fonts \
     jetbrains-mono-fonts \
@@ -16,7 +16,7 @@ dnf install -y \
     uv \
 && dnf clean all
 
-# Install bibata cursors
+# install bibata cursors
 dnf -y copr enable peterwu/rendezvous
 dnf -y install bibata-cursor-themes
 dnf -y copr disable peterwu/rendezvous
