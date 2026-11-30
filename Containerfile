@@ -43,13 +43,7 @@ RUN set -eux && dnf -y install \
     default-fonts-core-serif \
     default-fonts-other-mono \
     default-fonts-other-sans \
-    default-fonts-other-serif \
-    rsms-inter-fonts \
-    jetbrains-mono-fonts \
-    lato-fonts \
-    texlive-librebaskerville \
-    google-noto-color-emoji-fonts \
-    uswds-public-sans-fonts
+    default-fonts-other-serif
 
 # gnome-desktop // GNOME is a highly intuitive and user friendly desktop environment
 RUN set -eux && dnf -y install \
@@ -110,6 +104,7 @@ RUN set -eux && dnf -y install \
 
 # hardware-support // This group is a collection of tools for various hardware specific utilities
 RUN set -eux && dnf -y install \
+    alsa-firmware \
     alsa-sof-firmware \
     b43-fwcutter \
     b43-openfwwf \
@@ -121,6 +116,104 @@ RUN set -eux && dnf -y install \
     libertas-firmware \
     usb_modeswitch
 
+# multimedia // Audio/video framework common to desktops
+RUN set -eux && dnf -y install \
+    alsa-ucm \
+    alsa-utils \
+    gstreamer1-plugin-dav1d \
+    gstreamer1-plugin-libav \
+    gstreamer1-plugin-openh264 \
+    gstreamer1-plugins-bad-free \
+    gstreamer1-plugins-good \
+    gstreamer1-plugins-ugly-free \
+    libva-intel-media-driver \
+    PackageKit-gstreamer-plugin \
+    pipewire-alsa \
+    pipewire-config-raop \
+    pipewire-gstreamer \
+    pipewire-pulseaudio \
+    pipewire-utils \
+    wireplumber
+
+# networkmanager-submodules // This group contains NetworkManager submodules that are commonly used, but may not be wanted in some streamlined configurations
+RUN set -eux && dnf -y install \
+    NetworkManager-bluetooth \
+    NetworkManager-wifi \
+    NetworkManager-wwan \
+    dnsmasq \
+    iptables-nft \
+    wpa_supplicant
+
+# workstation-product // Packages mandatory for the workstation product
+RUN set -eux && dnf -y install \
+    bash-color-prompt \
+    bc \
+    cifs-utils \
+    compsize \
+    cyrus-sasl-plain \
+    default-editor \
+    deltarpm \
+    dnf5-plugins \
+    dosfstools \
+    ethtool \
+    exfatprogs \
+    fedora-flathub-remote \
+    fedora-release-workstation \
+    fedora-workstation-repositories \
+    fpaste \
+    gamemode \
+    git \
+    glibc-all-langpacks \
+    hunspell \
+    ibus-anthy \
+    ibus-chewing \
+    ibus-gtk3 \
+    ibus-gtk4 \
+    ibus-hangul \
+    ibus-libpinyin \
+    ibus-m17n \
+    iptstate \
+    lrzsz \
+    mailcap \
+    man-pages \
+    mcelog \
+    mdadm \
+    mtr \
+    NetworkManager-config-connectivity-fedora \
+    nfs-utils \
+    nmap-ncat \
+    nss-mdns \
+    opensc \
+    pam_afs_session \
+    passwdqc \
+    pciutils \
+    pinentry-gnome3 \
+    pinfo \
+    plocate \
+    plymouth-system-theme \
+    policycoreutils-python-utils \
+    psacct \
+    qt6-qtbase \
+    qt6-qtbase-gui \
+    qt6-qtdeclarative \
+    qt6-qtwayland-adwaita-decoration \
+    realmd \
+    rsync \
+    symlinks \
+    systemd-oomd-defaults \
+    tcpdump \
+    thermald \
+    time \
+    tree \
+    unoconv \
+    uresourced \
+    usbutils \
+    wget2-wget \
+    which \
+    whois \
+    words \
+    zip
+
 ## image modifications
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
@@ -128,13 +221,6 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=tmpfs,dst=/tmp \
     --mount=type=bind,from=nvidia-akmods,source=/rpms,target=/tmp/akmods-rpms \
     /ctx/build.sh
-
-## install ublue-os/akmods xone
-COPY --from=ghcr.io/ublue-os/akmods:main-45 /rpms /tmp/akmods-rpms
-RUN dnf -y install /tmp/akmods-rpms/ublue-os/ublue-os-akmods-addons*.rpm && \
-    dnf -y install /tmp/akmods-rpms/kmods/kmod-xone*.rpm && \
-    rm -rf /tmp/akmods-rpms && \
-    dnf clean all
 
 ## build the container
 RUN bootc container lint
