@@ -16,7 +16,7 @@ RUN set -eux && dnf -y install \
 # container-management // Tools for managing Linux containers
 RUN set -eux && dnf -y install \
     buildah \
-    flatpak 
+    flatpak
 
 # core // Smallest possible installation
 RUN set -eux && dnf -y install \
@@ -46,6 +46,7 @@ RUN set -eux && dnf -y install \
 
 # gnome-desktop // GNOME is a highly intuitive and user friendly desktop environment
 RUN set -eux && dnf -y install \
+    ptyxis \
     dconf \
     ModemManager \
     NetworkManager-adsl \
@@ -192,10 +193,6 @@ RUN set -eux && dnf -y install \
     plymouth-system-theme \
     policycoreutils-python-utils \
     psacct \
-    qt6-qtbase \
-    qt6-qtbase-gui \
-    qt6-qtdeclarative \
-    qt6-qtwayland-adwaita-decoration \
     realmd \
     rsync \
     symlinks \
