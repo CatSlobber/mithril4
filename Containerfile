@@ -4,7 +4,6 @@ COPY build_files /
 COPY system_files /system_files
 
 ## base fedora-bootc source image
-FROM ghcr.io/ublue-os/akmods-nvidia-open:main-45 AS nvidia-akmods
 FROM quay.io/fedora/fedora-bootc:45
 
 ## recreate fedora silverblue, minimally
