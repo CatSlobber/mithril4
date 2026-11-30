@@ -7,6 +7,30 @@ COPY system_files /system_files
 FROM ghcr.io/ublue-os/akmods-nvidia-open:main-45 AS nvidia-akmods
 FROM quay.io/fedora/fedora-bootc:45
 
+## recreate fedora silverblue, minimally
+# base-graphical // Common packages for any graphical session
+RUN set -eux && dnf -y install \
+    mesa-dri-drivers \
+    mesa-vulkan-drivers \
+    plymouth-system-theme
+
+# container-management // Tools for managing Linux containers
+RUN set -eux && dnf -y install \
+    buildah \
+    flatpak 
+
+# core // Smallest possible installation
+RUN set -eux && dnf -y install \
+    dnf5-plugins \
+    dracut-config-rescue \
+    firewalld \
+    parted \
+    plymouth \
+    prefixdevname \
+    rootfiles \
+    sssd-kcm \
+    zram-generator-defaults
+
 ## image modifications
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
