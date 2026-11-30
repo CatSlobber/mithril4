@@ -16,9 +16,12 @@ dnf install -y \
     uv \
 && dnf clean all
 
-# install bibata cursors
+## install bibata cursors
 dnf -y copr enable peterwu/rendezvous
 dnf -y install bibata-cursor-themes
 dnf -y copr disable peterwu/rendezvous
+
+## import gnome customizations
+glib-compile-schemas /usr/share/glib-2.0/schemas
 
 systemctl enable podman.socket
