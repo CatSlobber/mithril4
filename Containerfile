@@ -46,7 +46,6 @@ RUN set -eux && dnf -y install \
 
 # gnome-desktop // GNOME is a highly intuitive and user friendly desktop environment
 RUN set -eux && dnf -y install \
-    ptyxis \
     dconf \
     ModemManager \
     NetworkManager-adsl \
@@ -84,6 +83,7 @@ RUN set -eux && dnf -y install \
     mesa-dri-drivers \
     mesa-libEGL \
     papers-nautilus \
+    ptyxis \
     snapshot \
     sushi \
     systemd-oomd-defaults \
@@ -157,7 +157,6 @@ RUN set -eux && dnf -y install \
     dosfstools \
     ethtool \
     exfatprogs \
-    fedora-flathub-remote \
     fedora-release-workstation \
     fedora-workstation-repositories \
     fpaste \
