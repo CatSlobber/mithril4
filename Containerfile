@@ -204,7 +204,6 @@ RUN set -eux && dnf -y install \
     thermald \
     time \
     tree \
-    unoconv \
     uresourced \
     usbutils \
     wget2-wget \
