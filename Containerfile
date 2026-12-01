@@ -7,6 +7,11 @@ COPY system_files /system_files
 FROM quay.io/fedora/fedora-bootc:45
 
 ## recreate fedora silverblue, minimally
+
+# prevent libreoffice, yelp, and gnome-tour from being installed by package dependencies
+RUN set -eux && mkdir -p /etc/dnf/libdnf5.conf.d && \
+    printf "[main]\nexcludepkgs=libreoffice*,yelp,gnome-tour\n" > /etc/dnf/libdnf5.conf.d/99-excludes.conf
+
 # base-graphical // Common packages for any graphical session
 RUN set -eux && dnf -y install \
     mesa-dri-drivers \
@@ -84,7 +89,6 @@ RUN set -eux && dnf -y install --setopt=install_weak_deps=False \
     mesa-libEGL \
     papers-nautilus \
     ptyxis \
-    snapshot \
     sushi \
     systemd-oomd-defaults \
     tinysparql \
