@@ -212,9 +212,7 @@ RUN set -eux && dnf -y install \
     words \
     zip
 
-## remove default fedora flatpak repos and add flathub repo
-RUN flatpak remote-delete fedora
-RUN flatpak remote-delete fedora-testing
+## add flathub repo
 RUN flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 ## image modifications
