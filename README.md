@@ -4,8 +4,6 @@ To Do:
 
 Flatpaks
 
-GNOME Extensions
-
 System + flatpak update services
 
 AKMODS + dependencies
@@ -19,3 +17,5 @@ AKMODS + dependencies
 Remove GRUB2, install systemd-boot
 - plymouth theme ?
 - UKI
+
+update extension gschemas
