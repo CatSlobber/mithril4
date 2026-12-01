@@ -2,9 +2,8 @@
 
 To Do:
 
-prevent libreoffice, parental controls, yelp, and camera apps from automatically installing
-
 Flatpaks
+-enable flathub repo
 
 AKMODS + dependencies
 - ublue/packages
