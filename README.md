@@ -2,7 +2,8 @@
 
 To Do:
 
-Flatpaks
+Flatpaks (preinstall vs bake into the image)
+--include dependencies? (free desktop / qt6)
 
 System + flatpak update services
 
