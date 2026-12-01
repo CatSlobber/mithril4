@@ -1,0 +1,3 @@
+[org/gnome/mutter]
+dynamic-workspaces=false
+overlay-key=''
