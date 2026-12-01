@@ -212,6 +212,9 @@ RUN set -eux && dnf -y install \
     words \
     zip
 
+## add flathub repo
+RUN flatpak remote-add --if-not-exists flathub https://flathub.org
+
 ## image modifications
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
