@@ -28,4 +28,7 @@ dnf -y copr disable peterwu/rendezvous
 ## import gnome customizations
 glib-compile-schemas /usr/share/glib-2.0/schemas
 
+## add flathub repo
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
 systemctl enable podman.socket
