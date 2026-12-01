@@ -3,9 +3,8 @@
 To Do:
 
 Flatpaks
--enable flathub repo
 
-gnome extensions
+GNOME Extensions
 
 System + flatpak update services
 
