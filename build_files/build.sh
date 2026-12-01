@@ -17,7 +17,7 @@ dnf install -y \
     ocean-sound-theme \
     uswds-public-sans-fonts \
     uv \
-    virt-manager
+    virt-manager \
 && dnf clean all
 
 ## install bibata cursors
