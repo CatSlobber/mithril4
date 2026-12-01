@@ -7,13 +7,17 @@ cp -avf "/ctx/system_files"/. /
 
 ## additional packages from fedora repos
 dnf install -y \
-    rsms-inter-fonts \
     jetbrains-mono-fonts \
+    libvirt \
+    libvirt-client \
+    libvirt-nss \
     lato-fonts \
+    rsms-inter-fonts \
     texlive-librebaskerville \
     ocean-sound-theme \
     uswds-public-sans-fonts \
     uv \
+    virt-manager
 && dnf clean all
 
 ## install bibata cursors
