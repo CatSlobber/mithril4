@@ -27,9 +27,17 @@ dnf -y copr disable peterwu/rendezvous
 
 ## gnome extensions
 # 3628 - ArcMenu
+
+curl -fsSL "https://extensions.gnome.org/extension-data/arcmenuarcmenu.com.v74.shell-extension.zip" -o /tmp/extension.zip && \
+mkdir -p "/usr/share/gnome-shell/extensions/${UUID}" && \
+unzip -q /tmp/extension.zip -d "/usr/share/gnome-shell/extensions/${UUID}" && \
+rm -f /tmp/extension.zip
+glib-compile-schemas /usr/share/gnome-shell/extensions/${UUID}/schemas/
+
+
 EXTENSION_ID=3628 && \
 SHELL_VERSION=$(gnome-shell --version | awk '{print $3}' | cut -d'.' -f1) && \
-INFO=$(curl -fsSL "https://gnome.org{EXTENSION_ID}&shell_version=${SHELL_VERSION}") && \
+INFO=$(curl -fsSL "https://gnome.org/{EXTENSION_ID}&shell_version=${SHELL_VERSION}") && \
 DOWNLOAD_URL=$(echo "$INFO" | jq -r '.download_url') && \
 UUID=$(echo "$INFO" | jq -r '.uuid') && \
 curl -fsSL "https://extensions.gnome.org${DOWNLOAD_URL}" -o /tmp/extension.zip && \
