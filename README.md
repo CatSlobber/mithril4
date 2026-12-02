@@ -3,7 +3,7 @@
 To Do:
 
 Flatpaks (preinstall vs bake into the image)
--include dependencies? (free desktop / qt6)
+- include dependencies? (free desktop / qt6)
 
 System + flatpak update services
 
@@ -16,10 +16,10 @@ AKMODS + dependencies
 - xone
 
 Bootloader
--replace grub with systemd-boot
+- replace grub with systemd-boot
 - plymouth theme ?
 - UKI
 
 GNOME Extensions
--better download and install script
--update extension gschemas
+- better download and install script
+- update extension gschemas
