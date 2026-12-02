@@ -7,7 +7,6 @@ COPY system_files /system_files
 FROM quay.io/fedora/fedora-bootc:45
 
 ## recreate fedora silverblue, minimally
-
 # prevent libreoffice, yelp, and gnome-tour from being installed by package dependencies
 RUN set -eux && mkdir -p /etc/dnf/libdnf5.conf.d && \
     printf "[main]\nexcludepkgs=libreoffice*,yelp,gnome-tour\n" > /etc/dnf/libdnf5.conf.d/99-excludes.conf
