@@ -49,7 +49,7 @@ RUN set -eux && dnf -y install \
     default-fonts-other-serif
 
 # gnome-desktop // GNOME is a highly intuitive and user friendly desktop environment
-RUN set -eux && dnf -y install --setopt=install_weak_deps=False \
+RUN set -eux && dnf -y install \
     dconf \
     ModemManager \
     NetworkManager-adsl \
