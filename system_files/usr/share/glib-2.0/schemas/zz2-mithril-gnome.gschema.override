@@ -2,7 +2,7 @@
 num-workspaces=3
 
 [org.gnome.shell]
-enabled-extensions=['advanced-media-controller@sanjai.com', 'arcmenu@arcmenu.com', 'auto-move-windows@gnome-shell-extensions.gcampax.github.com', 'blur-my-shell@aunetx', 'caffeine@patapon.info', 'user-accent-colors@fabito02', 'compiz-windows-effect@hermes83.github.com', 'just-perfection-desktop@just-perfection', 'simple-taskbar@sultech']
+enabled-extensions=['arcmenu@arcmenu.com', 'auto-move-windows@gnome-shell-extensions.gcampax.github.com', 'blur-my-shell@aunetx', 'caffeine@patapon.info', 'user-accent-colors@fabito02', 'compiz-windows-effect@hermes83.github.com', 'just-perfection-desktop@just-perfection', 'simple-taskbar@sultech']
 favorite-apps=['org.gnome.Nautilus.desktop', 'org.mozilla.firefox.desktop', 'com.toolstack.Folio.desktop', 'org.fooyin.fooyin.desktop', 'steam.desktop', 'com.heroicgameslauncher.hgl.desktop']
 
 [org.gnome.desktop.background]
