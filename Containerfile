@@ -211,6 +211,14 @@ RUN set -eux && dnf -y install \
     words \
     zip
 
+# 3628 - ArcMenu
+RUN set -eux && \
+    curl -fsSL "https://extensions.gnome.org/extension-data/arcmenuarcmenu.com.v74.shell-extension.zip" -o /tmp/extension.zip && \
+    mkdir -p "/usr/share/gnome-shell/extensions/arcmenu@arcmenu.com" && \
+    unzip -q /tmp/extension.zip -d "/usr/share/gnome-shell/extensions/arcmenu@arcmenu.com" && \
+    rm -f /tmp/extension.zip && \
+    glib-compile-schemas /usr/share/gnome-shell/extensions/arcmenu@arcmenu.com/schemas/
+
 ## image modifications
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
