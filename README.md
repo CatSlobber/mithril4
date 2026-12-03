@@ -7,7 +7,7 @@ Flatpaks (preinstall vs bake into the image)
 
 System + flatpak update services
 
-AKMODS + dependencies
+akmods + dependencies
 - ublue/packages
 - ublue/signing
 - ublue/akmods
