@@ -23,3 +23,4 @@ Bootloader
 GNOME Extensions
 - better download and install script
 - update extension gschemas
+- include MediaShell
