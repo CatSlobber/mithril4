@@ -2,6 +2,16 @@
 
 To Do:
 
+fix these services:
+  systemd-remount-fs.service
+  tuned-ppd.service
+
+fix:
+mithril@fedora:~$ asdf
+bash: asdf: command not found...
+Failed to search for file: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate remote peer 'org.freedesktop.PackageKit': unit failed
+
+
 Flatpaks (preinstall vs bake into the image)
 - include dependencies? (free desktop / qt6)
 
