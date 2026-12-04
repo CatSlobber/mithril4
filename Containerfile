@@ -217,7 +217,7 @@ RUN set -eux && \
     mkdir -p "/usr/share/gnome-shell/extensions/arcmenu@arcmenu.com" && \
     unzip -q /tmp/extension.zip -d "/usr/share/gnome-shell/extensions/arcmenu@arcmenu.com" && \
     rm -f /tmp/extension.zip && \
-    glib-compile-schemas /usr/share/gnome-shell/extensions/arcmenu@arcmenu.com/schemas/
+    glib-compile-schemas /usr/share/gnome-shell/extensions/arcmenu@arcmenu.com/schemas
 
 ## image modifications
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
