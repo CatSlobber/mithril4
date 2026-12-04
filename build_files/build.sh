@@ -28,6 +28,7 @@ dnf -y copr disable peterwu/rendezvous
 glib-compile-schemas /usr/share/glib-2.0/schemas
 
 ## add flathub repo
+flatpak remote-delete fedora
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 ## configures the podman systemd socket to start automatically on boot
