@@ -11,6 +11,7 @@ mithril@fedora:~$ asdf
 bash: asdf: command not found...
 Failed to search for file: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate remote peer 'org.freedesktop.PackageKit': unit failed
 
+fix: flathub repo not present after install
 
 Flatpaks (preinstall vs bake into the image)
 - include dependencies? (free desktop / qt6)
