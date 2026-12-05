@@ -2,6 +2,9 @@
 
 To Do:
 
+Disable folders in app grid
+gsettings set org.gnome.desktop.app-folders folder-children '[]'
+
 fix these services:
   systemd-remount-fs.service
   tuned-ppd.service
